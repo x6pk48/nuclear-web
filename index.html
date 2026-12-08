@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f5f4">
+<title>Nuclear Insight - Reactor Overview</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='explorer.css') }}">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" type="button" aria-label="Nuclear Insight home">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span id="chanName">Nuclear Insight</span>
+  </button>
+  <nav id="countryNav" class="tabs" aria-label="Choose a country"></nav>
+  <div class="header-actions">
+    <span class="online"><i></i><span id="onlineTxt">Loading reactor data</span></span>
+    <form id="bar" class="searchbar" autocomplete="off">
+      <input id="isoInput" list="isoList" placeholder="Search isotopes" aria-label="Search an isotope">
+      <datalist id="isoList"></datalist>
+      <button class="ico" id="sendSearch" type="submit" aria-label="Open isotope">Open</button>
+    </form>
+    <button class="ico" id="openAll" type="button" title="Open all analysis windows" aria-label="Open all analysis windows">All</button>
+    <button class="ico" id="tileBtn" type="button" title="Tile open windows" aria-label="Tile open windows">Tile</button>
+    <a class="header-link" href="/report" target="_blank">Report</a>
+    <a class="header-link" href="/analysis">Analysis</a>
+  </div>
+</header>
+
+<main id="feed" class="dashboard" aria-live="polite">
+  <div class="loading-state">Loading the reactor overview...</div>
+</main>
+
+<div id="dock" class="dock" aria-label="Open analysis windows"></div>
+<div id="desk" aria-label="Open analysis windows"></div>
+
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+<script src="{{ url_for('static', filename='isotope_info.js') }}"></script>
+<script src="{{ url_for('static', filename='explorer.js') }}"></script>
+</body>
+</html>

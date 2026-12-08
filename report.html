@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isotope lifetime, safety and power - final analysis</title>
+<style>
+  :root{--bg:#f3f5f4;--card:#fff;--ink:#242a27;--muted:#59665f;--line:#d7dfd9;--accent:#107c41;--teal:#107c41;--blue:#217346;
+        --ok:#e8f3eb;--warn:#edf5ee;--mech:#e3eddf}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.65 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 64px}
+  header.top{padding:34px 0 10px}
+  header.top h1{font-size:30px;line-height:1.2;margin:0 0 8px}
+  header.top p{margin:0;color:var(--muted);max-width:68ch}
+  nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 6px;font-size:14px}
+  nav.toc a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent} nav.toc a:hover{border-color:var(--blue)}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;padding:7px 14px;border-radius:8px;font-size:14px;margin-top:12px}
+  h2{font-size:22px;margin:44px 0 6px;padding-top:6px;border-top:2px solid var(--line)}
+  h2 .n{display:inline-block;background:var(--accent);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-size:15px;margin-right:8px;vertical-align:2px}
+  h3{font-size:17px;margin:26px 0 4px}
+  p.lead{color:var(--muted);margin:2px 0 14px;max-width:70ch}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .finding{display:flex;gap:12px;margin:0 0 14px} .finding:last-child{margin:0}
+  .finding > i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;text-align:center;line-height:26px;font-size:14px;margin-top:2px}
+  .answer{border-left:5px solid var(--accent);background:var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0}
+  img.plot{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+  figcaption{color:var(--muted);font-size:13.5px;margin-top:6px} figure{margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px} th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px} td.n{text-align:right;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto}
+  .pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);white-space:nowrap}
+  .pill.ok{background:var(--ok);border-color:var(--teal)} .pill.bad{background:var(--warn);border-color:#8ab99a} .pill.mech{background:var(--mech);border-color:#7a9a7d}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+  .steps li{counter-increment:s;position:relative;padding:4px 0 8px 40px}
+  .steps li:before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:28px;font-size:14px}
+  dl.gl{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0} dl.gl dt{font-weight:600} dl.gl dd{margin:0;color:var(--muted)}
+  ul.tight{margin:6px 0;padding-left:20px} ul.tight li{margin:5px 0}
+  code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .small{font-size:13.5px;color:var(--muted)}
+  @media (max-width:560px){dl.gl{grid-template-columns:1fr} header.top h1{font-size:25px}}
+  {% if embed %}header.top,nav.toc{display:none}{% endif %}
+  @media print{nav.toc,.btn{display:none} .card,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <h1>How does isotope lifetime affect nuclear safety and power production?</h1>
+  <p>Final analysis for China, France, South Korea, Russia and the USA. Written to be read without running any code.</p>
+  <nav class="toc">
+    <a href="#answer">Short answer</a><a href="#fleets">The five fleets</a><a href="#lifetimes">Isotope lifetimes</a>
+    <a href="#types">By reactor type</a><a href="#links">Linking factors</a><a href="#gaps">Gaps</a>
+    <a href="#limits">Limitations</a><a href="#glossary">Glossary</a>
+  </nav>
+  {% if not static %}<a class="btn" href="/atlas">Explore the reactor designs in 3D &rarr;</a>{% endif %}
+</header>
+
+<h2 id="answer"><span class="n">1</span>The short answer</h2>
+<p class="lead">Five findings, in plain language. Every number below is read from the project database.</p>
+<div class="card">
+  {% for f in r.findings %}<div class="finding"><i>{{ loop.index }}</i><div>{{ f|safe }}</div></div>{% endfor %}
+</div>
+<div class="answer">{{ r.answer|safe }}</div>
+
+<h2 id="fleets"><span class="n">2</span>The five fleets side by side</h2>
+<p class="lead">Fleet size, age and output come from the IAEA PRIS exports (operating reactors only). Load factor is calculated from lifetime output, so it is a stand-in for the measured value, which exists only for the whole world.</p>
+<div class="card tablewrap"><table>
+  <thead><tr><th>Country</th><th class="n">Operating reactors</th><th class="n">Capacity (GW)</th><th class="n">Mean age (years)</th><th class="n">Lifetime output (TWh)</th><th class="n">Implied load factor</th><th class="n">Median design burn-up (GWd/t)</th></tr></thead>
+  <tbody>{% for c in r.country_rows %}<tr><td><b>{{ c.country }}</b></td><td class="n">{{ c.reactors }}</td><td class="n">{{ '%.1f'|format(c.gw) }}</td><td class="n">{{ '%.1f'|format(c.age) }}</td><td class="n">{{ '{:,.0f}'.format(c.twh) }}</td><td class="n">{{ '%.0f'|format(c.lf) }}%</td><td class="n">{{ '%.1f'|format(c.burnup) }}</td></tr>{% endfor %}</tbody></table></div>
+<figure><img class="plot" src="{{ chart('profile') }}" alt="Bar charts of reactors, capacity and age for each country">
+<figcaption>Three views of the fleets. Bars are labelled with their values.</figcaption></figure>
+<figure><img class="plot" src="{{ chart('confound') }}" alt="Scatter plots of productivity and load factor against mean age">
+<figcaption><b>A caution about output per GW.</b> Lifetime output per GW (left) simply rises with fleet age, because older fleets have had more years to produce. Dividing age out (right) gives a fairer picture: all five countries sit within a few points of each other.</figcaption></figure>
+
+<h2 id="lifetimes"><span class="n">3</span>What "isotope lifetime" means</h2>
+<p class="lead">Fission splits uranium and plutonium atoms into radioactive fragments. Each fragment loses its radioactivity at its own fixed rate, measured by its <b>half-life</b>. Half-lives in a reactor range from seconds to billions of years.</p>
+<figure><img class="plot" src="{{ chart('decay_modes') }}" alt="Diagram of alpha, beta and gamma decay"></figure>
+<figure><img class="plot" src="{{ chart('lifetime_strip') }}" alt="Timeline of isotope half-lives on a log scale">
+<figcaption>Eleven isotopes on one scale. Lifetime tells you what each isotope is a problem <i>for</i>: hours (power control), days (accident release), decades (spent-fuel heat), millennia (waste isolation). This grouping is background nuclear physics, not a result of our data.</figcaption></figure>
+<div class="card tablewrap"><h3 style="margin-top:0">Every isotope in our map, grouped by half-life</h3><table>
+  <thead><tr><th>Half-life band</th><th>Isotopes mapped</th></tr></thead>
+  <tbody>{% for band, names in r.band_tbl.items() %}<tr><td style="white-space:nowrap"><b>{{ band }}</b></td><td>{{ names }}</td></tr>{% endfor %}</tbody></table></div>
+
+<h2 id="types"><span class="n">4</span>Which isotopes does each reactor type produce?</h2>
+<p class="lead">Phase 3 maps every reactor unit that has design data to a list of expected isotopes, using fuel, moderator, coolant and burn-up. Almost every unit in these five countries is a light-water reactor, so the lists are very similar between countries.</p>
+<figure><img class="plot" src="{{ chart('techmix') }}" alt="Stacked bars of reactor technology per country">
+<figcaption>Technology mix. The minority designs (Russia's RBMK units, France's gas-graphite units, Korea's and China's heavy-water units) are where countries differ.</figcaption></figure>
+<figure><img class="plot" src="{{ chart('isomap_bands') }}" alt="Isotopes per unit by half-life band for each country"></figure>
+<figure><img class="plot" src="{{ chart('isomap_matrix') }}" alt="Matrix of isotopes against reactor technology">
+<figcaption>Read across a row to see which technologies produce that isotope. Carbon-14 and chlorine-36 appear for graphite designs only; sodium-22 for fast reactors only.</figcaption></figure>
+<div class="small">The isotope lists are <b>rule-based proposals, not measurements</b>: {{ r.n_units }} units mapped, none yet confirmed by two team members (see Gaps).</div>
+
+<h2 id="links"><span class="n">5</span>Do any of the four linking factors connect isotope lifetime to power?</h2>
+<p class="lead">The project named four candidate factors: <b>fleet age, load factor, burn-up and reactor technology</b>. Before testing any of them, each had to pass a measurability test. A fixed algorithm (<code>linking.py</code>) did this, so no one chose results by eye.</p>
+<ol class="steps">
+  <li><b>Coverage.</b> The factor must have a value for all five countries.</li>
+  <li><b>Variation.</b> It must differ between countries (spread of at least 5% of its average); a constant explains nothing.</li>
+  <li><b>Source.</b> Direct readings are preferred; calculated stand-ins (proxies) are allowed but labelled.</li>
+  <li><b>Circularity.</b> A factor and an outcome are dropped as a pair if both are computed from the same source numbers, because they would agree by construction.</li>
+</ol>
+<figure><img class="plot" src="{{ chart('link_matrix') }}" alt="Grid showing which factor-outcome links were tested or dropped">
+<figcaption>{{ r.n_pairs }} possible links; {{ r.n_tested }} survived. Grey = no variation between countries. Orange = circular. Yellow = tested but only because both quantities grow with age. Green = tested and independent.</figcaption></figure>
+<div class="card tablewrap"><h3 style="margin-top:0">Verdict for each factor</h3><table>
+  <thead><tr><th>Factor</th><th>Source</th><th>Verdict</th><th>Why</th><th class="n">Links tested / dropped</th></tr></thead>
+  <tbody>{% for f in r.factor_rows %}<tr><td><b>{{ f.label }}</b></td><td>{{ f.prov }}</td>
+   <td><span class="pill {{ 'ok' if f.verdict.startswith('KEPT') else ('mech' if f.verdict=='FLAGGED' else 'bad') }}">{{ f.verdict }}</span></td>
+   <td>{{ f.why }}</td><td class="n">{{ f.tested }} / {{ f.dropped }}</td></tr>{% endfor %}</tbody></table></div>
+
+<h3>The links that were tested (country level, five countries)</h3>
+<figure><img class="plot" src="{{ chart('link_scatter') }}" alt="Scatter plots of each tested link">
+<figcaption>Each dot is a country. <b>rho</b> is +1 when the countries rank in the same order on both measures and -1 when reversed. <b>p</b> is the exact chance of a ranking this strong arising at random. "Drop-one-country" shows how much rho moves if any single country is left out: wide ranges mean the result hangs on one country.</figcaption></figure>
+<div class="card tablewrap"><table>
+  <thead><tr><th>Factor</th><th>Outcome</th><th class="n">rho</th><th class="n">p</th><th>Drop-one range</th><th>Reading</th></tr></thead>
+  <tbody>{% for t in r.link_rows %}<tr><td>{{ t.factor }}</td><td>{{ t.outcome }}</td><td class="n">{{ '%+.2f'|format(t.rho) }}</td><td class="n">{{ '%.3f'|format(t.p) }}</td><td>{{ t.loo }}</td>
+   <td>{% if 'mechanical' in t.status %}<span class="pill mech">mechanical</span> {% endif %}{{ t.verdict }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="small">With five countries the smallest possible p-value is 0.017, and only a perfect ranking gets below 0.05. A weak result therefore means "cannot tell", not "no link".</p>
+
+<h3>Where the data are rich enough: reactor level</h3>
+<figure><img class="plot" src="{{ chart('link_unit') }}" alt="Burn-up by technology and by country among light-water units">
+<figcaption>Burn-up (energy taken from each tonne of fuel) varies hugely by technology. Even among light-water reactors the countries differ, so technology mix alone does not explain country differences.</figcaption></figure>
+<div class="card tablewrap"><table>
+  <thead><tr><th>Test</th><th class="n">Units</th><th class="n">Effect size</th><th class="n">p</th><th>Medians</th></tr></thead>
+  <tbody>{% for u in r.unit_rows %}<tr><td>{{ u.test }}</td><td class="n">{{ u.n }}</td><td class="n">{{ '%.2f'|format(u.eps2) }}</td><td class="n">{{ '%.1e'|format(u.p) }}</td><td class="small">{{ u.detail }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="small">Effect size runs from 0 (no difference) to 1 (groups do not overlap); about 0.01 is small, 0.06 medium, 0.14 large.</p>
+
+<h3>What was left out, and why</h3>
+<div class="card tablewrap"><table>
+  <thead><tr><th>Item</th><th>Rule that removed it</th><th>Reason</th></tr></thead>
+  <tbody>{% for e in r.excl %}<tr><td>{{ e.item }}</td><td style="white-space:nowrap">{{ e.stage }}</td><td>{{ e.reason }}</td></tr>{% endfor %}</tbody></table></div>
+
+<h2 id="gaps"><span class="n">6</span>Gaps in the data</h2>
+<p class="lead">What is missing, and what it means for how far the results can be trusted.</p>
+<figure><img class="plot" src="{{ chart('gaps') }}" alt="Units with and without design data, and share of assumed isotope rows"></figure>
+<div class="card tablewrap"><table><tbody>{% for g in r.gaps %}<tr><td style="width:30%"><b>{{ g[0] }}</b></td><td>{{ g[1]|safe }}</td></tr>{% endfor %}</tbody></table></div>
+
+<h2 id="limits"><span class="n">7</span>Limitations</h2>
+<div class="card"><ul class="tight">{% for l in r.limits %}<li>{{ l|safe }}</li>{% endfor %}</ul></div>
+
+<h2 id="glossary"><span class="n">8</span>Glossary</h2>
+<div class="card"><dl class="gl">{% for t, d in r.glossary %}<dt>{{ t }}</dt><dd>{{ d }}</dd>{% endfor %}</dl></div>
+
+<p class="small" style="margin-top:34px">Data: IAEA PRIS exports (14 files), harmonised to the fields available for all five countries. Half-lives: IAEA Live Chart of Nuclides where reachable, otherwise a built-in table of standard values
+(currently {{ r.hl_src|length }} source{{ '' if r.hl_src|length == 1 else 's' }}: {{ r.hl_src.keys()|join(', ') }}). Code, tests and decision log are in the project folder.</p>
+</div>
+</body>
+</html>
